@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feed Management - Batch {{ batch_id }}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container">
+    <h1>Feed Management for Batch {{ batch_id }}</h1>
+    <form method="post">
+        <div class="mb-3"><label>Quality Check:</label><textarea name="quality_check" class="form-control" required></textarea></div>
+        <div class="mb-3"><label>Usage Rate (kg/day):</label><input type="number" step="0.01" name="usage_rate" class="form-control" required></div>
+        <div class="mb-3"><label>Date:</label><input type="date" name="date" class="form-control" required></div>
+        <button type="submit" class="btn btn-success">Log Feed</button>
+    </form>
+    <h2>Feed Logs</h2>
+    <table class="table">
+        <thead><tr><th>Quality Check</th><th>Usage Rate</th><th>Date</th></tr></thead>
+        <tbody>
+            {% for feed in feeds %}
+            <tr><td>{{ feed[2] }}</td><td>{{ feed[3] }}</td><td>{{ feed[4] }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

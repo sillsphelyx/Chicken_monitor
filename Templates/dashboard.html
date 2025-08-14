@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Batch {{ batch_id }}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container">
+    <h1>Dashboard for Batch {{ batch_id }}</h1>
+
+    <!-- Alerts -->
+    {% if alerts %}
+    <div class="alert alert-danger">
+        <h4>Alerts</h4>
+        <ul>
+            {% for alert in alerts %}
+            <li>{{ alert }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- Health Trends -->
+    <h2>Health Trends</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Avg Weight (kg)</th>
+                <th>Feed (kg)</th>
+                <th>Water (L)</th>
+                <th>Mortality</th>
+                <th>Symptoms</th>
+                <th>Temp (°F)</th>
+                <th>Humidity (%)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in logs %}
+            <tr>
+                <td>{{ log[2] }}</td>
+                <td>{{ log[3]|round(2) if log[3] is not none else '-' }}</td>
+                <td>{{ log[4]|round(2) if log[4] is not none else '-' }}</td>
+                <td>{{ log[5]|round(2) if log[5] is not none else '-' }}</td>
+                <td>{{ log[6] if log[6] is not none else '-' }}</td>
+                <td>{{ log[7] if log[7] else '-' }}</td>
+                <td>{{ log[8]|round(1) if log[8] is not none else '-' }}</td>
+                <td>{{ log[9]|round(1) if log[9] is not none else '-' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Performance Metrics (FCR and WCR side by side) -->
+    <h2>Performance Metrics</h2>
+    <div class="row">
+        <div class="col-md-6">
+            <h3>Feed Conversion Ratio (FCR)</h3>
+            <table class="table table-bordered">
+                <thead>
+                    <tr><th>Date</th><th>Daily FCR</th></tr>
+                </thead>
+                <tbody>
+                    {% for fcr in daily_fcrs %}
+                    <tr><td>{{ fcr[0] }}</td><td>{{ fcr[1]|round(2) }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <p><strong>Cumulative FCR:</strong> {{ cumulative_fcr|round(2) }}</p>
+        </div>
+        <div class="col-md-6">
+            <h3>Water Conversion Ratio (WCR)</h3>
+            <table class="table table-bordered">
+                <thead>
+                    <tr><th>Date</th><th>Daily WCR</th></tr>
+                </thead>
+                <tbody>
+                    {% for wcr in daily_wcrs %}
+                    <tr><td>{{ wcr[0] }}</td><td>{{ wcr[1]|round(2) }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <p><strong>Cumulative WCR:</strong> {{ cumulative_wcr|round(2) }}</p>
+        </div>
+    </div>
+
+    <!-- Profitability -->
+    <h2>Profitability</h2>
+    <ul class="list-group">
+        <li class="list-group-item">Total Costs: ZK {{ total_costs|round(2) }}</li>
+        <li class="list-group-item">Projected Revenue: ZK {{ revenue|round(2) }}</li>
+        <li class="list-group-item">Projected Profit: ZK {{ profit|round(2) }}</li>
+        <li class="list-group-item">ROI: {{ roi|round(2) }}%</li>
+    </ul>
+
+    <!-- Treatments -->
+    <h2>Treatments</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr><th>Date</th><th>Type</th><th>Description</th><th>Cost (ZK)</th></tr>
+        </thead>
+        <tbody>
+            {% for treatment in treatments %}
+            <tr>
+                <td>{{ treatment[2] }}</td>
+                <td>{{ treatment[3] }}</td>
+                <td>{{ treatment[4] }}</td>
+                <td>{{ treatment[5]|round(2) if treatment[5] is not none else '-' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

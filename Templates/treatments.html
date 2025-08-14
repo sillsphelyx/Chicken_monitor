@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Treatments - Batch {{ batch_id }}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container">
+    <h1>Treatments for Batch {{ batch_id }}</h1>
+    <form method="post">
+        <div class="mb-3"><label>Date:</label><input type="date" name="date" class="form-control" required></div>
+        <div class="mb-3">
+            <label>Type:</label>
+            <select name="type" class="form-control" required>
+                <option value="vaccination">Vaccination</option>
+                <option value="deworming">Deworming</option>
+                <option value="stress_pack">Stress Pack</option>
+            </select>
+        </div>
+        <div class="mb-3"><label>Description:</label><textarea name="description" class="form-control"></textarea></div>
+        <div class="mb-3"><label>Cost ($):</label><input type="number" step="0.01" name="cost" class="form-control"></div>
+        <button type="submit" class="btn btn-success">Add Treatment</button>
+    </form>
+    <h2>Treatment List</h2>
+    <table class="table">
+        <thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Cost</th></tr></thead>
+        <tbody>
+            {% for treatment in treatments %}
+            <tr><td>{{ treatment[2] }}</td><td>{{ treatment[3] }}</td><td>{{ treatment[4] }}</td><td>{{ treatment[5] }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
